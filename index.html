@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAC 神經鏈調整術 · 安東尼羅賓6步驟</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1508;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f0d080}
+.app{max-width:640px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.header{text-align:center;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:0.5px solid #3a2e0a}
+.header .icon{font-size:32px;color:#f5c842;margin-bottom:8px}
+.header h1{font-size:22px;font-weight:500;color:#f5c842;letter-spacing:.05em}
+.header p{font-size:12px;color:#a08830;margin-top:5px;letter-spacing:.08em}
+.progress-track{height:3px;background:#2a2005;border-radius:2px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#b8860b,#f5c842);border-radius:2px;transition:width .35s}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.dot{width:34px;height:34px;border-radius:50%;border:0.5px solid #3a2e0a;background:#231b06;font-size:13px;font-weight:500;color:#a08830;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.dot:hover{border-color:#b8860b;color:#f5c842}
+.dot.active{background:#b8860b;border-color:#f5c842;color:#1a1508}
+.dot.done{background:#2a2005;border-color:#b8860b;color:#f5c842}
+.card{background:#211904;border:0.5px solid #3d3008;border-radius:12px;padding:1.5rem;margin-bottom:1rem}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;padding:3px 11px;border-radius:20px;margin-bottom:12px;background:#2a1f00;color:#f5c842;border:0.5px solid #b8860b;letter-spacing:.05em}
+.step-title{font-size:18px;font-weight:500;color:#f5c842;margin-bottom:10px}
+.step-body{font-size:14px;color:#c9a84c;line-height:1.8}
+.tags{margin-top:12px}
+.tag{display:inline-block;font-size:11px;background:#2a1f00;color:#d4a017;border:0.5px solid #3d3008;padding:2px 9px;border-radius:20px;margin-right:4px;margin-bottom:4px}
+.q-box{background:#160f00;border-left:3px solid #b8860b;border-radius:0 6px 6px 0;padding:12px 14px;margin-top:14px;font-size:14px;color:#e8c060}
+.q-box small{display:block;font-size:11px;color:#8a6e28;margin-bottom:4px;letter-spacing:.05em}
+.emo-section{margin-top:18px}
+.emo-label{font-size:12px;color:#8a6e28;margin-bottom:10px;letter-spacing:.05em}
+.emo-row{display:flex;align-items:center;gap:12px}
+.emo-row input[type=range]{flex:1;accent-color:#f5c842;cursor:pointer}
+.emo-row span{font-size:11px;color:#5a4a18;min-width:28px}
+.emo-center{text-align:center;margin-top:10px}
+.emo-face{font-size:26px}
+.emo-desc{font-size:12px;color:#8a6e28;margin-top:4px}
+.ans-section{margin-top:16px}
+.ans-section label{font-size:12px;color:#8a6e28;display:block;margin-bottom:7px;letter-spacing:.05em}
+.ans-section textarea{width:100%;background:#160f00;border:0.5px solid #3d3008;border-radius:8px;padding:11px 13px;font-size:13.5px;color:#e8c060;font-family:inherit;resize:none;height:80px;transition:border-color .15s}
+.ans-section textarea:focus{outline:none;border-color:#b8860b}
+.ans-section textarea::placeholder{color:#4a3a12}
+.btn-row{display:flex;gap:10px;margin-top:14px;justify-content:space-between;align-items:center}
+.btn{padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;border:0.5px solid #3d3008;background:#2a1f00;color:#c9a84c;transition:all .15s}
+.btn:hover{background:#3a2e0a;color:#f5c842}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn-gold{background:#b8860b;border-color:#f5c842;color:#1a1508;font-weight:500}
+.btn-gold:hover{background:#d4a017;color:#1a1508}
+.complete{text-align:center;padding:1.5rem .5rem .75rem}
+.complete .trophy{font-size:44px;color:#f5c842}
+.complete h2{font-size:18px;font-weight:500;color:#f5c842;margin-top:12px}
+.complete p{font-size:13px;color:#a08830;margin-top:7px;line-height:1.6}
+.summary{background:#160f00;border:0.5px solid #3d3008;border-radius:12px;padding:1.5rem;margin-top:1rem}
+.summary h3{font-size:14px;font-weight:500;color:#f5c842;margin-bottom:16px;letter-spacing:.05em}
+.s-item{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.s-num{min-width:24px;height:24px;background:#b8860b;color:#1a1508;border-radius:50%;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.s-body{font-size:13px;color:#c9a84c;line-height:1.65}
+.s-body strong{color:#f0d080;font-weight:500;display:block;margin-bottom:2px}
+.emo-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;background:#2a1f00;border:0.5px solid #b8860b;padding:1px 7px;border-radius:12px;margin-left:6px;color:#d4a017;vertical-align:middle}
+.divider{border:none;border-top:0.5px solid #3a2e0a;margin:1.25rem 0}
+.copy-hint{font-size:12px;color:#5a4a18;text-align:center;margin-top:1.5rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="icon"><i class="ti ti-brain"></i></div>
+    <h1>NAC 神經鏈調整術</h1>
+    <p>ANTHONY ROBBINS · 6 STEPS · PERSONAL EDITION</p>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="pf" style="width:0%"></div></div>
+  <div class="nav" id="nav"></div>
+  <div id="main"></div>
+  <div class="copy-hint">本工具由 得恩堡教育桌遊 整理提供 · 僅供個人使用</div>
+</div>
+
+<script>
+const STEPS=[
+  {icon:"ti-target",badge:"STEP 01",title:"決定目標",body:"改變的第一步是決定你真正想要的是什麼。目標越具體，方向越清晰，實現的機會越大。放下負面情緒，聚焦在「想要」的事物，而非「不想要」的事物。同時評估目前的阻礙，以及改變帶來的好處。",q:"你想改變什麼？",ph:"例如：建立每天早晨讀黃金宣言、看十大目標的習慣...",tags:["具體目標","正向聚焦","評估阻礙"]},
+  {icon:"ti-bolt",badge:"STEP 02",title:"找到施力點",body:"把「不改變」與痛苦連結，把「改變」與快樂連結。問自己：如果我一直不改變，5年後的生活會是什麼樣子？透過這個槓桿撬動你的新方向，讓內心渴望成為前進的動力。",q:"不改變，你會付出什麼代價？",ph:"例如：沒有方向沒有目標，繼續重複過去的生活...",tags:["痛苦聯結","快樂聯結","槓桿原理"]},
+  {icon:"ti-ban",badge:"STEP 03",title:"終止舊模式",body:"如果一直重複舊行為，只會得到同樣的結果。辨識你的舊觸發迴路，把舊行為與不好的後果聯結，讓自己產生天然排斥感，從而中斷這個舊迴路。",q:"你想終止哪個舊習慣或舊模式？",ph:"例如：無聊時就想去做其他事情分心...",tags:["辨識觸發點","打斷迴路","聯結後果"]},
+  {icon:"ti-bulb",badge:"STEP 04",title:"建立新模式",body:"終止舊模式後，需要一個健康的新替代行為填補空缺。為每個觸發點設計立即可執行的新行為，並與正向情緒連結。具體且簡單是關鍵。",q:"你要用什麼新行為取代舊模式？",ph:"例如：感到無聊時，安靜下來呼求主名並默禱...",tags:["替代方案","觸發聯結","立即執行"]},
+  {icon:"ti-repeat",badge:"STEP 05",title:"讓新模式成習慣",body:"新模式一開始不會自然，遇到觸發點容易走回老路。需要一遍遍練習，並把新模式與愉快的情緒和獎勵系統連結，讓它從刻意為之變成直覺反應。",q:"你如何讓新模式變得愉快且持續？",ph:"例如：每次執行後集點，10點獎勵一餐，30點升級獎勵...",tags:["刻意練習","情緒聯結","獎勵系統"]},
+  {icon:"ti-checkbox",badge:"STEP 06",title:"測試新成果",body:"在不同環境和壓力情境下測試新模式。若在非常規情境下感受依然愉悅且自然，代表已深入潛意識。若答案是否，則回到步驟1重新梳理。",q:"在壓力或混亂情境下，你依然能執行新模式嗎？",ph:"例如：許多人事物同時臨到我時，依然能貫徹執行...",tags:["情境測試","潛意識確認","回饋循環"]}
+];
+
+const EMO=[
+  {v:1,f:"😔",d:"非常抗拒・不想面對"},
+  {v:2,f:"😕",d:"有些抗拒・猶豫不決"},
+  {v:3,f:"😐",d:"中性・還算平靜"},
+  {v:4,f:"🙂",d:"還不錯・有點期待"},
+  {v:5,f:"😊",d:"充滿動力・迫不及待"}
+];
+
+let cur=0,ans=Array(6).fill(""),emo=Array(6).fill(3),done=Array(6).fill(false);
+const ge=v=>EMO.find(e=>e.v===v)||EMO[2];
+
+function renderNav(){
+  document.getElementById("nav").innerHTML=STEPS.map((s,i)=>{
+    let c="dot";
+    if(i===cur)c+=" active";
+    else if(done[i])c+=" done";
+    return`<div class="${c}" onclick="go(${i})" title="${s.title}">${done[i]&&i!==cur?'<i class="ti ti-check" style="font-size:13px"></i>':i+1}</div>`;
+  }).join("");
+  document.getElementById("pf").style.width=(done.filter(Boolean).length/6*100)+"%";
+}
+
+function renderStep(){
+  if(cur===6){renderDone();return;}
+  const s=STEPS[cur],ev=emo[cur],em=ge(ev);
+  document.getElementById("main").innerHTML=`
+<div class="card">
+  <div class="badge"><i class="ti ${s.icon}" aria-hidden="true"></i>${s.badge}</div>
+  <div class="step-title">${s.title}</div>
+  <div class="step-body">${s.body}</div>
+  <div class="tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+  <div class="q-box"><small>引導問題</small>${s.q}</div>
+  <div class="emo-section">
+    <div class="emo-label"><i class="ti ti-activity" aria-hidden="true"></i>&nbsp;此刻的情緒強度（1抗拒 → 5渴望）</div>
+    <div class="emo-row">
+      <span>抗拒</span>
+      <input type="range" min="1" max="5" step="1" value="${ev}" id="esl" oninput="upEmo(this.value)">
+      <span style="text-align:right">渴望</span>
+    </div>
+    <div class="emo-center">
+      <div class="emo-face" id="ef">${em.f}</div>
+      <div class="emo-desc" id="ed">${em.d}</div>
+    </div>
+  </div>
+  <div class="ans-section">
+    <label><i class="ti ti-pencil" aria-hidden="true"></i>&nbsp;寫下你的回答（可選）</label>
+    <textarea id="ta" placeholder="${s.ph}">${ans[cur]}</textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn" onclick="prev()" ${cur===0?"disabled":""}>← 上一步</button>
+    <button class="btn btn-gold" onclick="next()">${cur===5?"完成 ✓":"下一步 →"}</button>
+  </div>
+</div>`;
+}
+
+function upEmo(v){
+  emo[cur]=parseInt(v);
+  const em=ge(emo[cur]);
+  document.getElementById("ef").textContent=em.f;
+  document.getElementById("ed").textContent=em.d;
+}
+
+function save(){
+  const t=document.getElementById("ta");if(t)ans[cur]=t.value;
+  const s=document.getElementById("esl");if(s)emo[cur]=parseInt(s.value);
+}
+
+function next(){save();done[cur]=true;cur++;renderNav();renderStep();}
+function prev(){save();if(cur>0){cur--;renderNav();renderStep();}}
+function go(i){save();cur=i;renderNav();renderStep();}
+
+function renderDone(){
+  const avg=(emo.reduce((a,b)=>a+b,0)/6).toFixed(1);
+  const top=emo.indexOf(Math.max(...emo));
+  document.getElementById("main").innerHTML=`
+<div class="complete">
+  <div class="trophy"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+  <h2>NAC 神經鏈調整完成！</h2>
+  <p>平均情緒強度 ${avg}/5<br>能量最強步驟：步驟${top+1}【${STEPS[top].title}】</p>
+</div>
+<div class="summary">
+  <h3><i class="ti ti-notes" aria-hidden="true"></i>&nbsp;你的個人行動方案摘要</h3>
+  ${STEPS.map((s,i)=>`
+  <div class="s-item">
+    <div class="s-num">${i+1}</div>
+    <div class="s-body">
+      <strong>${s.title}<span class="emo-badge">${ge(emo[i]).f} ${emo[i]}/5</span></strong>
+      ${ans[i]||'<span style="opacity:.4">（未填寫）</span>'}
+    </div>
+  </div>`).join("")}
+</div>
+<hr class="divider">
+<div class="btn-row" style="justify-content:center">
+  <button class="btn" onclick="restart()"><i class="ti ti-refresh" aria-hidden="true"></i>&nbsp;重新開始</button>
+  <button class="btn btn-gold" onclick="printPage()"><i class="ti ti-printer" aria-hidden="true"></i>&nbsp;列印摘要</button>
+</div>`;
+}
+
+function restart(){cur=0;ans=Array(6).fill("");emo=Array(6).fill(3);done=Array(6).fill(false);renderNav();renderStep();}
+function printPage(){window.print();}
+
+renderNav();
+renderStep();
+</script>
+</body>
+</html>
