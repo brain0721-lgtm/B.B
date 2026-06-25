@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>銷售演講大師 · 洪銘整理</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #0A0806;
+  --parchment:  #111008;
+  --panel:      #16130C;
+  --card:       #1C1810;
+  --line:       #2E2718;
+  --gold:       #B8922A;
+  --gold-hi:    #D4A83A;
+  --gold-dim:   #7A6018;
+  --gold-glow:  rgba(184,146,42,0.18);
+  --cream:      #E8DFC4;
+  --muted:      #7A7060;
+  --danger:     #8B3030;
+  --serif:      'Noto Serif TC', 'IM Fell English', serif;
+  --sans:       'Noto Sans TC', sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SCREEN SHELL ─── */
+.screen { display:none; min-height:100vh; flex-direction:column; }
+.screen.active { display:flex; }
+
+/* ─── TEXTURE OVERLAY ─── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,146,42,0.07) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='rgba(255,255,255,0.015)'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0;
+}
+
+/* ═══════════════════════════════ HOME ═══════════════════════════════ */
+#home {
+  align-items:center;
+  justify-content:flex-start;
+  padding: 56px 24px 32px;
+  position:relative;
+  overflow:hidden;
+}
+.home-inner { width:100%; max-width:420px; margin:0 auto; z-index:1; }
+
+/* seal */
+.seal {
+  width:88px; height:88px;
+  border:1px solid var(--gold-dim);
+  border-radius:50%;
+  margin:0 auto 28px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  background: radial-gradient(circle at 50% 50%, rgba(184,146,42,0.1), transparent 70%);
+}
+.seal::before {
+  content:'';
+  position:absolute; inset:-6px;
+  border-radius:50%;
+  border:1px dashed rgba(184,146,42,0.25);
+  animation: rot 40s linear infinite;
+}
+@keyframes rot { to { transform:rotate(360deg); } }
+.seal-inner { font-size:34px; }
+
+.home-eyebrow {
+  text-align:center;
+  font-size:10px;
+  letter-spacing:5px;
+  color:var(--gold-dim);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.home-title {
+  font-family: var(--serif);
+  font-size:30px;
+  font-weight:900;
+  color:var(--gold-hi);
+  text-align:center;
+  letter-spacing:3px;
+  line-height:1.3;
+  margin-bottom:6px;
+}
+.home-rule {
+  display:flex; align-items:center; gap:12px;
+  margin:16px 0 24px;
+}
+.home-rule::before, .home-rule::after {
+  content:''; flex:1; height:1px; background:var(--line);
+}
+.home-rule span { color:var(--gold-dim); font-size:12px; letter-spacing:2px; }
+
+/* progress chips */
+.chips-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:7px; margin-bottom:28px;
+}
+.chip {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:10px 12px;
+  display:flex; align-items:center; gap:8px;
+  font-size:13px; color:var(--muted);
+  transition:all .2s;
+}
+.chip.done { border-color:rgba(184,146,42,.4); color:var(--cream); }
+.chip.done .chip-n { background:var(--gold); color:var(--ink); }
+.chip-n {
+  width:22px; height:22px; border-radius:50%;
+  background:var(--line); color:var(--muted);
+  font-size:11px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+
+.btn-gold {
+  width:100%; padding:17px;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--gold-hi) 50%, var(--gold) 100%);
+  background-size:200% 100%;
+  color:var(--ink);
+  border:none; border-radius:8px;
+  font-family:var(--sans); font-size:15px; font-weight:700; letter-spacing:2px;
+  cursor:pointer; margin-bottom:10px;
+  transition:all .25s;
+  position:relative; overflow:hidden;
+}
+.btn-gold::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(transparent 60%, rgba(255,255,255,0.08));
+}
+.btn-gold:active { transform:scale(.97); }
+
+.btn-outline {
+  width:100%; padding:15px;
+  background:transparent;
+  border:1px solid var(--line); border-radius:8px;
+  color:var(--muted); font-family:var(--sans); font-size:14px;
+  cursor:pointer; transition:all .2s; letter-spacing:1px;
+  margin-bottom:10px;
+}
+.btn-outline:active { border-color:var(--gold-dim); color:var(--cream); }
+
+/* copyright footer */
+.copyright {
+  text-align:center;
+  font-size:11px;
+  color:var(--gold-dim);
+  letter-spacing:1px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  margin-top:4px;
+  line-height:1.8;
+}
+.copyright span { color:var(--muted); font-size:10px; display:block; margin-top:2px; }
+
+/* ═══════════════════════════════ EDITOR ═══════════════════════════════ */
+#editor { background:var(--ink); }
+
+.ed-header {
+  padding:14px 18px;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:12px;
+  position:sticky; top:0; z-index:20;
+}
+.back-btn {
+  width:36px; height:36px; flex-shrink:0;
+  background:var(--card); border:1px solid var(--line); border-radius:6px;
+  color:var(--muted); font-size:17px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.ed-title-wrap { flex:1; }
+.ed-title { font-size:14px; font-weight:700; color:var(--cream); }
+.ed-sub   { font-size:11px; color:var(--gold-dim); margin-top:1px; letter-spacing:1px; }
+.save-btn {
+  padding:7px 14px; background:transparent;
+  border:1px solid var(--gold-dim); border-radius:6px;
+  color:var(--gold); font-size:13px; cursor:pointer;
+  font-family:var(--sans); letter-spacing:1px;
+  transition:all .2s;
+}
+.save-btn:active { background:var(--gold-glow); }
+
+.progress-track { height:2px; background:var(--line); }
+.progress-fill  { height:100%; background:var(--gold); transition:width .5s cubic-bezier(.4,0,.2,1); }
+
+.step-nav {
+  display:flex; gap:6px; padding:12px 18px;
+  overflow-x:auto; scrollbar-width:none;
+  background:var(--panel); border-bottom:1px solid var(--line);
+}
+.step-nav::-webkit-scrollbar { display:none; }
+.s-dot {
+  flex-shrink:0; width:30px; height:30px; border-radius:50%;
+  border:1px solid var(--line); background:var(--card);
+  color:var(--muted); font-size:12px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:all .2s;
+}
+.s-dot.active { border-color:var(--gold); color:var(--gold); background:rgba(184,146,42,0.1); }
+.s-dot.filled { border-color:var(--gold); background:var(--gold); color:var(--ink); }
+
+.ed-body { flex:1; padding:26px 20px 20px; overflow-y:auto; }
+
+.step-panel { display:none; animation:fadeUp .3s ease; }
+.step-panel.active { display:block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.s-icon { font-size:32px; margin-bottom:10px; }
+.s-num  {
+  font-size:10px; letter-spacing:4px; color:var(--gold-dim);
+  text-transform:uppercase; margin-bottom:4px;
+}
+.s-title {
+  font-family:var(--serif); font-size:22px; font-weight:900;
+  color:var(--gold-hi); margin-bottom:6px; line-height:1.3;
+}
+.s-desc { font-size:13px; color:var(--muted); line-height:1.8; margin-bottom:18px; }
+
+.hint {
+  background:var(--panel);
+  border-left:2px solid var(--gold);
+  border-radius:0 6px 6px 0;
+  padding:12px 14px; margin-bottom:18px;
+  font-size:13px; color:var(--muted); line-height:1.8;
+}
+.hint strong { color:var(--gold); }
+
+.field-group { margin-bottom:14px; }
+.field-label {
+  display:block; font-size:11px; font-weight:700;
+  color:var(--gold-dim); letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:7px;
+}
+textarea, input[type="text"] {
+  width:100%;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:7px; padding:13px 15px;
+  color:var(--cream); font-family:var(--sans); font-size:15px; line-height:1.7;
+  resize:none; outline:none; transition:border-color .2s;
+  -webkit-appearance:none;
+}
+textarea:focus, input:focus { border-color:var(--gold-dim); }
+textarea::placeholder, input::placeholder { color:var(--line); }
+
+.ed-footer {
+  padding:14px 18px 20px;
+  background:var(--panel); border-top:1px solid var(--line);
+  display:flex; gap:10px;
+}
+.btn-prev {
+  width:60px; padding:13px;
+  background:var(--card); border:1px solid var(--line); border-radius:7px;
+  color:var(--muted); font-size:18px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s; flex-shrink:0;
+}
+.btn-next {
+  flex:1; padding:13px;
+  background:linear-gradient(135deg, var(--gold), var(--gold-hi));
+  border:none; border-radius:7px;
+  color:var(--ink); font-family:var(--sans); font-size:15px; font-weight:700;
+  letter-spacing:1px; cursor:pointer; transition:all .2s;
+}
+.btn-next:active { transform:scale(.97); }
+
+/* ═══════════════════════════════ PRESENT ═══════════════════════════════ */
+#present { background:var(--ink); }
+
+.pr-header {
+  padding:13px 18px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(10,8,6,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:20;
+}
+.pr-step-label { font-size:11px; color:var(--gold-dim); letter-spacing:2px; }
+.pr-exit {
+  background:var(--card); border:1px solid var(--line); border-radius:6px;
+  padding:6px 14px; color:var(--muted); font-size:13px; cursor:pointer;
+  font-family:var(--sans);
+}
+
+.pr-body {
+  flex:1; display:flex; flex-direction:column; justify-content:center;
+  padding:28px 22px; overflow-y:auto; min-height:0;
+}
+
+.pr-card {
+  background:var(--panel);
+  border:1px solid var(--line); border-radius:14px;
+  overflow:hidden;
+  animation:slideUp .35s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 0 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(184,146,42,.1);
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.pr-card-top {
+  background:linear-gradient(135deg, rgba(184,146,42,.12), transparent);
+  padding:24px 22px 20px;
+  border-bottom:1px solid var(--line);
+}
+.pr-eyebrow { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:8px; }
+.pr-icon  { font-size:38px; display:block; margin-bottom:8px; }
+.pr-title {
+  font-family:var(--serif); font-size:26px; font-weight:900;
+  color:var(--cream); line-height:1.3;
+}
+
+.pr-fields { padding:20px 22px; display:flex; flex-direction:column; gap:12px; }
+.pr-field {
+  background:var(--card); border-radius:8px; padding:13px 15px;
+  border-left:2px solid var(--gold-dim);
+}
+.pr-field-label { font-size:10px; font-weight:700; color:var(--gold); letter-spacing:2px; text-transform:uppercase; margin-bottom:5px; }
+.pr-field-value { font-size:15px; color:var(--cream); line-height:1.75; white-space:pre-wrap; }
+.pr-field-empty { font-size:14px; color:var(--muted); font-style:italic; }
+
+/* progress dots */
+.pr-dots {
+  display:flex; justify-content:center; gap:5px; padding:12px 0 4px;
+}
+.pr-dot {
+  width:5px; height:5px; border-radius:50%; background:var(--line);
+  transition:all .3s;
+}
+.pr-dot.active { background:var(--gold); width:18px; border-radius:3px; }
+
+.pr-footer {
+  padding:14px 18px 28px; display:flex; gap:10px;
+}
+.pr-prev, .pr-next {
+  flex:1; padding:15px; border-radius:8px;
+  font-family:var(--sans); font-size:15px; font-weight:700; cursor:pointer; transition:all .2s;
+}
+.pr-prev { background:var(--card); border:1px solid var(--line); color:var(--muted); }
+.pr-next { background:linear-gradient(135deg, var(--gold), var(--gold-hi)); border:none; color:var(--ink); letter-spacing:1px; }
+.pr-next:active, .pr-prev:active { transform:scale(.97); }
+
+/* ═══════════════════════════════ SUMMARY ═══════════════════════════════ */
+#summary { background:var(--ink); }
+
+.sum-header {
+  padding:14px 18px;
+  background:var(--panel); border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:12px;
+}
+.sum-body { flex:1; padding:24px 20px; overflow-y:auto; }
+
+.sum-meta {
+  text-align:center; margin-bottom:28px;
+}
+.sum-meta-title {
+  font-family:var(--serif); font-size:24px; font-weight:900;
+  color:var(--gold-hi); margin-bottom:4px;
+}
+.sum-meta-sub { font-size:12px; color:var(--muted); letter-spacing:1px; }
+
+.sum-section {
+  margin-bottom:20px;
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+}
+.sum-section-head {
+  padding:12px 16px;
+  background:linear-gradient(135deg, rgba(184,146,42,.1), transparent);
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:10px;
+}
+.sum-section-icon { font-size:18px; }
+.sum-section-title { font-family:var(--serif); font-size:15px; font-weight:700; color:var(--gold-hi); }
+.sum-section-body { padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+.sum-field-label { font-size:10px; font-weight:700; color:var(--gold-dim); letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+.sum-field-value { font-size:14px; color:var(--cream); line-height:1.7; white-space:pre-wrap; }
+.sum-field-empty { font-size:13px; color:var(--muted); font-style:italic; }
+
+.sum-footer {
+  padding:16px 18px 28px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.sum-copyright {
+  text-align:center; font-size:11px; color:var(--gold-dim);
+  letter-spacing:1px; padding:14px 0 0;
+  border-top:1px solid var(--line);
+  line-height:1.9;
+}
+.sum-copyright span { color:var(--muted); font-size:10px; display:block; }
+
+/* ─── PRINT ─── */
+@media print {
+  body { background:#fff !important; color:#111 !important; }
+  .sum-header, .sum-footer { display:none !important; }
+  #summary { display:block !important; background:#fff; }
+  .sum-section { border:1px solid #ccc !important; break-inside:avoid; background:#fff !important; }
+  .sum-section-head { background:#f5f0e0 !important; }
+  .sum-section-title, .sum-meta-title { color:#7A6018 !important; }
+  .sum-field-value { color:#111 !important; }
+  .sum-field-label, .sum-field-empty { color:#888 !important; }
+  .sum-copyright { color:#aaa !important; border-top:1px solid #ddd !important; display:block !important; }
+  .print-header-block {
+    display:block !important;
+    text-align:center; padding:20px 0 16px;
+    border-bottom:2px solid #C9A84C; margin-bottom:20px;
+  }
+}
+.print-header-block { display:none; }
+
+/* ─── TOAST ─── */
+.toast {
+  position:fixed; bottom:28px; left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--panel); border:1px solid var(--gold-dim);
+  color:var(--cream); padding:11px 20px; border-radius:8px;
+  font-size:14px; z-index:999;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  white-space:nowrap; pointer-events:none;
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="home" class="screen active">
+<div class="home-inner">
+  <div class="seal"><div class="seal-inner">🎯</div></div>
+  <p class="home-eyebrow">Sales Mastery System</p>
+  <h1 class="home-title">銷售演講大師</h1>
+  <div class="home-rule"><span>✦ 八步成交法 ✦</span></div>
+
+  <div id="home-badge" style="text-align:center;margin-bottom:20px;display:none">
+    <span style="font-size:12px;color:var(--gold-dim);letter-spacing:2px">已完成 <span id="badge-n">0</span> / 8 個步驟</span>
+  </div>
+
+  <div class="chips-grid" id="chips-grid"></div>
+
+  <button class="btn-gold" onclick="goEditor()">✍️ 編輯我的演講稿</button>
+  <button class="btn-outline" onclick="goPresent()">▶ 進入演講模式</button>
+  <button class="btn-outline" onclick="goSummary()">📄 查看 / 列印摘要</button>
+
+  <div class="copyright">
+    歡樂幸福製造機 · 洪銘整理提供
+    <span>Sales Pitch Master v1.0 · All Rights Reserved</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ EDITOR ══════════ -->
+<div id="editor" class="screen">
+  <div class="ed-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="ed-title-wrap">
+      <div class="ed-title" id="ed-title">步驟 1</div>
+      <div class="ed-sub" id="ed-sub">1 / 8</div>
+    </div>
+    <button class="save-btn" onclick="saveAll()">儲存</button>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  <div class="step-nav" id="step-nav"></div>
+  <div class="ed-body" id="ed-body"></div>
+  <div class="ed-footer">
+    <button class="btn-prev" onclick="prevStep()">←</button>
+    <button class="btn-next" id="btn-next" onclick="nextStep()">下一步 →</button>
+  </div>
+</div>
+
+<!-- ══════════ PRESENT ══════════ -->
+<div id="present" class="screen">
+  <div class="pr-header">
+    <div class="pr-step-label" id="pr-label">STEP 1 / 8</div>
+    <button class="pr-exit" onclick="goHome()">✕ 結束</button>
+  </div>
+  <div class="pr-body" id="pr-body"></div>
+  <div class="pr-dots" id="pr-dots"></div>
+  <div class="pr-footer">
+    <button class="pr-prev" onclick="prPrev()">← 上一步</button>
+    <button class="pr-next" onclick="prNext()">下一步 →</button>
+  </div>
+</div>
+
+<!-- ══════════ SUMMARY ══════════ -->
+<div id="summary" class="screen">
+  <div class="sum-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="ed-title-wrap">
+      <div class="ed-title">完整摘要</div>
+      <div class="ed-sub">銷售演講 · 8 個步驟</div>
+    </div>
+  </div>
+  <div class="sum-body" id="sum-body">
+    <!-- print-only header -->
+    <div class="print-header-block">
+      <h1 style="font-size:24px;color:#7A6018;letter-spacing:3px">銷售演講大師</h1>
+      <p style="font-size:12px;color:#aaa;margin-top:4px">歡樂幸福製造機 · 洪銘整理提供</p>
+    </div>
+  </div>
+  <div class="sum-footer">
+    <button class="btn-gold" onclick="printSummary()">🖨️ 列印摘要</button>
+    <button class="btn-outline" onclick="goHome()">← 返回首頁</button>
+    <div class="sum-copyright">
+      歡樂幸福製造機 · 洪銘整理提供
+      <span>Sales Pitch Master v1.0 · 保留所有權利</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ────────── DATA ────────── */
+const STEPS = [
+  { id:1, icon:'🪞', title:'賣自己', desc:'讓對方先認識你這個人。人買的不只是產品，而是「你」。',
+    hint:'先建立<strong>個人品牌與信任感</strong>，分享你的故事、背景。',
+    fields:[
+      { key:'self_story',  label:'我的故事與背景',   placeholder:'我從事這行⋯年，因為⋯⋯', rows:4 },
+      { key:'self_trust',  label:'我為什麼值得信任', placeholder:'我幫助過⋯，我的成就是⋯⋯', rows:3 },
+    ]
+  },
+  { id:2, icon:'🔍', title:'點出需求', desc:'讓客戶感受到「這就是我的問題！」。',
+    hint:'描述對方<strong>正在面臨的痛點</strong>，讓他們點頭說是。',
+    fields:[
+      { key:'pain_main',   label:'主要痛點',     placeholder:'您是否有這樣的困擾：⋯⋯', rows:3 },
+      { key:'pain_result', label:'不解決的後果', placeholder:'如果這個問題繼續下去⋯⋯', rows:3 },
+    ]
+  },
+  { id:3, icon:'💪', title:'我的擅長', desc:'展示你在這個領域的獨特專業能力。',
+    hint:'說明你<strong>與眾不同的核心能力</strong>，以及怎麼解決這類問題。',
+    fields:[
+      { key:'skill_core',  label:'我最擅長的事', placeholder:'我專精於⋯⋯，特別在⋯⋯', rows:3 },
+      { key:'skill_proof', label:'成果證明',     placeholder:'例如：我曾幫助⋯⋯達到⋯⋯', rows:3 },
+    ]
+  },
+  { id:4, icon:'📦', title:'我的產品', desc:'清楚介紹你的產品或服務是什麼。',
+    hint:'用<strong>白話文</strong>說清楚你賣的是什麼。',
+    fields:[
+      { key:'prod_name',   label:'產品 / 服務名稱', placeholder:'我的產品叫做⋯⋯', rows:1 },
+      { key:'prod_desc',   label:'產品描述',         placeholder:'這是一個⋯⋯，功能是⋯⋯', rows:4 },
+      { key:'prod_diff',   label:'與競品的差異',     placeholder:'和市面上不同的是⋯⋯', rows:3 },
+    ]
+  },
+  { id:5, icon:'🎯', title:'知道賣什麼', desc:'明確說出你的核心主張與賣點。',
+    hint:'用一句話說清楚你在賣<strong>什麼結果</strong>，不只是產品本身。',
+    fields:[
+      { key:'usp_one',    label:'核心賣點（一句話）', placeholder:'我幫您解決⋯⋯，讓您得到⋯⋯', rows:2 },
+      { key:'usp_detail', label:'詳細說明',           placeholder:'更具體來說⋯⋯', rows:3 },
+    ]
+  },
+  { id:6, icon:'👥', title:'賣給誰', desc:'精準說明你的目標客戶是誰。',
+    hint:'描述你的<strong>理想客戶畫像</strong>，讓對方感覺「你說的就是我」。',
+    fields:[
+      { key:'target_who', label:'目標客戶是誰', placeholder:'我的客戶通常是⋯⋯', rows:3 },
+      { key:'target_not', label:'不適合誰',     placeholder:'如果您是⋯⋯，這可能不適合', rows:2 },
+    ]
+  },
+  { id:7, icon:'🗺️', title:'怎麼賣', desc:'說明合作流程與購買方式。',
+    hint:'消除對方的<strong>行動障礙</strong>，讓下一步變得超簡單。',
+    fields:[
+      { key:'how_flow', label:'合作流程',  placeholder:'第一步：⋯⋯\n第二步：⋯⋯\n第三步：⋯⋯', rows:4 },
+      { key:'how_cta',  label:'行動呼籲', placeholder:'現在您只需要⋯⋯就可以開始', rows:2 },
+    ]
+  },
+  { id:8, icon:'💎', title:'價值堆疊', desc:'讓對方覺得「超值！我現在就要」。',
+    hint:'列出所有<strong>附加價值、保證、bonus</strong>，讓成交變成理所當然。',
+    fields:[
+      { key:'val_price',     label:'定價方案',          placeholder:'方案一：⋯⋯ $⋯⋯\n方案二：⋯⋯', rows:3 },
+      { key:'val_bonus',     label:'附加價值 / 贈品',   placeholder:'購買還包含：⋯⋯（價值⋯⋯）', rows:3 },
+      { key:'val_guarantee', label:'保證 / 承諾',        placeholder:'我保證⋯⋯，若不滿意可以⋯⋯', rows:2 },
+    ]
+  },
+];
+
+let D = {};
+let curStep = 0, prStep = 0;
+
+/* ────────── STORAGE ────────── */
+function load(){ try{ D = JSON.parse(localStorage.getItem('spitch_v3')||'{}'); }catch(e){ D={}; } }
+function persist(){ localStorage.setItem('spitch_v3', JSON.stringify(D)); }
+function collect(){
+  STEPS[curStep].fields.forEach(f=>{
+    const el = document.getElementById('f_'+f.key);
+    if(el) D[f.key] = el.value;
+  });
+}
+function saveAll(){ collect(); persist(); toast('✓ 已儲存'); }
+
+/* ────────── INIT ────────── */
+load();
+renderHome();
+
+function filledCount(){
+  return STEPS.filter(s=>s.fields.some(f=>D[f.key]&&D[f.key].trim())).length;
+}
+
+/* ────────── HOME ────────── */
+function renderHome(){
+  const n = filledCount();
+  const badge = document.getElementById('home-badge');
+  if(n>0){ badge.style.display='block'; document.getElementById('badge-n').textContent=n; }
+  document.getElementById('chips-grid').innerHTML = STEPS.map(s=>{
+    const done = s.fields.some(f=>D[f.key]&&D[f.key].trim());
+    return `<div class="chip ${done?'done':''}">
+      <span class="chip-n">${s.id}</span><span>${s.title}</span></div>`;
+  }).join('');
+}
+
+/* ────────── EDITOR ────────── */
+function renderEditor(){
+  // nav
+  document.getElementById('step-nav').innerHTML = STEPS.map((s,i)=>{
+    const done = s.fields.some(f=>D[f.key]&&D[f.key].trim());
+    return `<div class="s-dot ${done?'filled':(i===curStep?'active':'')}" onclick="jumpStep(${i})">${s.id}</div>`;
+  }).join('');
+  // panels
+  document.getElementById('ed-body').innerHTML = STEPS.map((s,i)=>`
+    <div class="step-panel ${i===curStep?'active':''}" id="pan_${i}">
+      <div class="s-icon">${s.icon}</div>
+      <p class="s-num">STEP ${s.id} · ${STEPS.length} 個步驟</p>
+      <h2 class="s-title">${s.title}</h2>
+      <p class="s-desc">${s.desc}</p>
+      <div class="hint">${s.hint}</div>
+      ${s.fields.map(f=>`
+        <div class="field-group">
+          <label class="field-label">${f.label}</label>
+          ${f.rows>1
+            ?`<textarea id="f_${f.key}" rows="${f.rows}" placeholder="${f.placeholder}">${D[f.key]||''}</textarea>`
+            :`<input type="text" id="f_${f.key}" placeholder="${f.placeholder}" value="${escHtml(D[f.key]||'')}">`
+          }
+        </div>`).join('')}
+    </div>`).join('');
+  updateEditorUI();
+}
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
+
+function updateEditorUI(){
+  const s = STEPS[curStep];
+  document.getElementById('ed-title').textContent = `步驟 ${s.id}：${s.title}`;
+  document.getElementById('ed-sub').textContent   = `${curStep+1} / ${STEPS.length}`;
+  document.getElementById('prog-fill').style.width = ((curStep+1)/STEPS.length*100)+'%';
+  document.querySelectorAll('.s-dot').forEach((el,i)=>{
+    const done = STEPS[i].fields.some(f=>D[f.key]&&D[f.key].trim());
+    el.className = 's-dot '+(done?'filled':(i===curStep?'active':''));
+  });
+  document.querySelectorAll('.step-panel').forEach((el,i)=>el.classList.toggle('active',i===curStep));
+  document.getElementById('btn-next').textContent = curStep===STEPS.length-1?'完成 ✓':'下一步 →';
+}
+
+function jumpStep(i){ collect(); persist(); curStep=i; renderEditor(); scrollEdBody(); }
+function nextStep(){
+  collect(); persist();
+  if(curStep<STEPS.length-1){ curStep++; updateEditorUI(); scrollEdBody(); }
+  else{ toast('🎉 全部完成！'); setTimeout(goHome, 700); }
+}
+function prevStep(){
+  collect(); persist();
+  if(curStep>0){ curStep--; updateEditorUI(); scrollEdBody(); }
+}
+function scrollEdBody(){ document.getElementById('ed-body').scrollTop=0; }
+
+/* ────────── PRESENT ────────── */
+function renderPresent(){
+  const s = STEPS[prStep];
+  document.getElementById('pr-label').textContent = `STEP ${prStep+1} / ${STEPS.length}`;
+  document.getElementById('pr-body').innerHTML = `
+    <div class="pr-card">
+      <div class="pr-card-top">
+        <p class="pr-eyebrow">STEP ${s.id} — ${s.title}</p>
+        <span class="pr-icon">${s.icon}</span>
+        <h2 class="pr-title">${s.title}</h2>
+      </div>
+      <div class="pr-fields">
+        ${s.fields.map(f=>{
+          const v=(D[f.key]||'').trim();
+          return `<div class="pr-field">
+            <div class="pr-field-label">${f.label}</div>
+            ${v?`<div class="pr-field-value">${v}</div>`:`<div class="pr-field-empty">（尚未填寫）</div>`}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  document.getElementById('pr-dots').innerHTML = STEPS.map((_,i)=>
+    `<div class="pr-dot ${i===prStep?'active':''}"></div>`).join('');
+}
+function prNext(){ if(prStep<STEPS.length-1){ prStep++; renderPresent(); } else toast('🏆 演講完成！'); }
+function prPrev(){ if(prStep>0){ prStep--; renderPresent(); } }
+
+// swipe
+let _tx=0;
+document.addEventListener('touchstart',e=>{ _tx=e.touches[0].clientX; },{passive:true});
+document.addEventListener('touchend',e=>{
+  if(document.getElementById('present').classList.contains('active')){
+    const d=_tx-e.changedTouches[0].clientX;
+    if(Math.abs(d)>60){ d>0?prNext():prPrev(); }
+  }
+},{passive:true});
+
+/* ────────── SUMMARY ────────── */
+function renderSummary(){
+  const body = document.getElementById('sum-body');
+  body.innerHTML = `
+    <div class="print-header-block">
+      <h1 style="font-size:24px;color:#7A6018;letter-spacing:3px">銷售演講大師</h1>
+      <p style="font-size:12px;color:#aaa;margin-top:4px">歡樂幸福製造機 · 洪銘整理提供</p>
+    </div>
+    <div class="sum-meta">
+      <h2 class="sum-meta-title">我的銷售演講稿</h2>
+      <p class="sum-meta-sub">八步成交法 · 完整摘要</p>
+    </div>
+    ${STEPS.map(s=>`
+      <div class="sum-section">
+        <div class="sum-section-head">
+          <span class="sum-section-icon">${s.icon}</span>
+          <span class="sum-section-title">步驟 ${s.id}：${s.title}</span>
+        </div>
+        <div class="sum-section-body">
+          ${s.fields.map(f=>{
+            const v=(D[f.key]||'').trim();
+            return `<div>
+              <div class="sum-field-label">${f.label}</div>
+              ${v?`<div class="sum-field-value">${v}</div>`:`<div class="sum-field-empty">（尚未填寫）</div>`}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`).join('')}
+  `;
+}
+function printSummary(){
+  renderSummary();
+  setTimeout(()=>window.print(), 100);
+}
+
+/* ────────── NAV ────────── */
+function setScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome()   { setScreen('home');    renderHome(); }
+function goEditor() { curStep=0; setScreen('editor');  renderEditor(); }
+function goPresent(){
+  if(filledCount()===0){ toast('請先填寫至少一個步驟'); return; }
+  prStep=0; setScreen('present'); renderPresent();
+}
+function goSummary(){ renderSummary(); setScreen('summary'); }
+
+/* ────────── TOAST ────────── */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+</script>
+</body>
+</html>
