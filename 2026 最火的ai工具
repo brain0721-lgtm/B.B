@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 最火 AI 工具總覽｜歡樂幸福製造機-洪銘整理提供</title>
+  <meta property="og:title" content="2026 最火 AI 工具總覽" />
+  <meta property="og:description" content="涵蓋對話・圖像・影片・語音・自動化，含下載連結 & 使用說明｜洪銘整理提供" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #1C1409;
+      color: #F5E9C8;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+    /* Hero */
+    .hero {
+      background: linear-gradient(160deg, #2B2118, #1C1409);
+      padding: 36px 20px 28px;
+      text-align: center;
+      border-bottom: 1px solid #3A2C1E;
+    }
+    .hero .label { font-size: 12px; letter-spacing: .12em; color: #B8860B; margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(22px,5vw,32px); font-weight: 700; margin-bottom: 8px; }
+    .hero p { color: #8A7A5C; font-size: 14px; margin-bottom: 20px; }
+    /* Filter buttons */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .filters button {
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    /* Content */
+    .container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+    .section { margin-top: 28px; }
+    .section-header {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .section-header .line { flex: 1; height: 1px; }
+    .section-header span { font-weight: 700; font-size: 15px; white-space: nowrap; }
+    /* Cards */
+    .card {
+      background: #252015;
+      border: 1px solid #3A2C1E;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .card.open { }
+    .card-header {
+      width: 100%; background: none; border: none;
+      padding: 16px 18px; cursor: pointer;
+      text-align: left; display: flex; align-items: center; gap: 12px;
+    }
+    .card-title { flex: 1; }
+    .card-name { font-weight: 700; font-size: 16px; }
+    .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 99px;
+    }
+    .badge-maker { color: #6A5C40; background: #2E2418; }
+    .badge-free  { color: #3F8C6A; background: #1A2E24; }
+    .card-desc { color: #8A7A5C; font-size: 13px; margin-top: 4px; line-height: 1.5; }
+    .arrow { font-size: 18px; flex-shrink: 0; }
+    /* Expanded body */
+    .card-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid #3A2C1E;
+      display: none;
+    }
+    .card-body.open { display: block; }
+    .use-label { font-size: 12px; color: #6A5C40; margin: 14px 0 6px; }
+    .use-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .use-tag {
+      font-size: 12px; padding: 4px 10px; border-radius: 99px;
+    }
+    .tip {
+      margin-top: 12px; background: #1A140A;
+      border: 1px solid #3A2C1E; border-radius: 8px;
+      padding: 10px 12px; font-size: 12px; color: #8A7A5C;
+    }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 14px; color: #fff;
+      padding: 9px 18px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    /* Recommendation box */
+    .rec-box {
+      margin-top: 36px; background: #252015;
+      border: 1px solid #3A2C1E; border-radius: 14px; padding: 18px 20px;
+    }
+    .rec-box h3 { color: #B8860B; font-weight: 700; margin-bottom: 10px; font-size: 15px; }
+    .rec-box p { font-size: 13px; color: #8A7A5C; line-height: 2; }
+    .rec-box b { color: #D4B87A; }
+    /* Footer */
+    .footer {
+      text-align: center; margin-top: 40px;
+      font-size: 12px; color: #3A2C1E;
+    }
+    /* Hidden class for filter */
+    .section.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="label">2026 · 最新整理</div>
+  <h1>🔥 2026 最火 AI 工具總覽</h1>
+  <p>涵蓋對話・圖像・影片・語音・自動化 | 含下載連結 &amp; 使用說明</p>
+  <div class="filters" id="filters">
+    <button data-cat="all" class="active"
+      style="border:1px solid #B8860B; background:#B8860B; color:#fff;">全部</button>
+    <button data-cat="🤖 AI 對話 / 寫作"
+      style="border:1px solid #B8860B; background:transparent; color:#B8860B;">🤖 AI 對話 / 寫作</button>
+    <button data-cat="🎨 AI 圖像生成"
+      style="border:1px solid #5B3A8C; background:transparent; color:#5B3A8C;">🎨 AI 圖像生成</button>
+    <button data-cat="🎬 AI 影片生成"
+      style="border:1px solid #1A6B50; background:transparent; color:#1A6B50;">🎬 AI 影片生成</button>
+    <button data-cat="🎙️ AI 語音 / 配音"
+      style="border:1px solid #8C3A1A; background:transparent; color:#8C3A1A;">🎙️ AI 語音 / 配音</button>
+    <button data-cat="⚡ AI 效率 / 自動化"
+      style="border:1px solid #1A4A8C; background:transparent; color:#1A4A8C;">⚡ AI 效率 / 自動化</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 對話 -->
+  <div class="section" data-cat="🤖 AI 對話 / 寫作">
+    <div class="section-header">
+      <div class="line" style="background:#B8860B44;"></div>
+      <span style="color:#B8860B;">🤖 AI 對話 / 寫作</span>
+      <div class="line" style="background:#B8860B44;"></div>
+    </div>
+    <div class="card" data-color="#B8860B">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">ChatGPT (GPT-4o / o3)</div>
+          <div class="badges">
+            <span class="badge badge-maker">OpenAI</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">全球最廣泛使用的AI助手，支援文字、圖片、語音、PDF分析，o3版本具備強大推理能力。</p>
+        </div>
+        <span class="arrow" style="color:#B8860B;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">寫作潤稿</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">程式除錯</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">資料分析</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">語音對話</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">圖像理解</span>
+        </div>
+        <a class="btn-link" style="background:#B8860B;" href="https://chatgpt.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#B8860B">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Claude (Sonnet / Opus)</div>
+          <div class="badges">
+            <span class="badge badge-maker">Anthropic</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">長文脈絡理解能力強，適合文件分析、長篇寫作與複雜任務，安全性設計領先業界。</p>
+        </div>
+        <span class="arrow" style="color:#B8860B;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">長文分析</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">文案創作</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">教材設計</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">程式開發</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">策略規劃</span>
+        </div>
+        <a class="btn-link" style="background:#B8860B;" href="https://claude.ai" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#B8860B">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Gemini 2.0 / 2.5 Pro</div>
+          <div class="badges">
+            <span class="badge badge-maker">Google</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">深度整合 Google 生態（Gmail/雲端硬碟），多模態能力強，支援超長 100 萬 token 脈絡。</p>
+        </div>
+        <span class="arrow" style="color:#B8860B;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">Google文件整合</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">程式撰寫</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">資料搜尋</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">圖表解讀</span>
+        </div>
+        <a class="btn-link" style="background:#B8860B;" href="https://gemini.google.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#B8860B">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Grok 3</div>
+          <div class="badges">
+            <span class="badge badge-maker">xAI (馬斯克)</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">整合 X 平台即時資訊，具備 Think 推理模式，回答風格直接犀利，適合時事分析。</p>
+        </div>
+        <span class="arrow" style="color:#B8860B;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">即時新聞分析</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">社群趨勢</span>
+          <span class="use-tag" style="background:#B8860B22;border:1px solid #B8860B55;color:#D4B87A;">推理問答</span>
+        </div>
+        <a class="btn-link" style="background:#B8860B;" href="https://x.ai/grok" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 圖像 -->
+  <div class="section" data-cat="🎨 AI 圖像生成">
+    <div class="section-header">
+      <div class="line" style="background:#5B3A8C44;"></div>
+      <span style="color:#5B3A8C;">🎨 AI 圖像生成</span>
+      <div class="line" style="background:#5B3A8C44;"></div>
+    </div>
+
+    <div class="card" data-color="#5B3A8C">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Midjourney v7</div>
+          <div class="badges"><span class="badge badge-maker">Midjourney</span></div>
+          <p class="card-desc">2026年最具藝術感的圖像生成工具，v7支援更精準的人臉與細節控制，商業授權清晰。</p>
+        </div>
+        <span class="arrow" style="color:#5B3A8C;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">品牌視覺</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">廣告設計</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">插畫創作</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">概念圖</span>
+        </div>
+        <div class="tip">💡 月費約 $10 起，透過 Discord 或官網操作</div>
+        <a class="btn-link" style="background:#5B3A8C;" href="https://www.midjourney.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#5B3A8C">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">即夢 AI (Dreamina)</div>
+          <div class="badges">
+            <span class="badge badge-maker">字節跳動</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">國內最強圖像+影片生成平台，中文提示詞支援極佳，有免費額度，適合小夢等角色一致性生成。</p>
+        </div>
+        <span class="arrow" style="color:#5B3A8C;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">角色一致性</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">中文提示詞</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">海報設計</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">短影片生成</span>
+        </div>
+        <a class="btn-link" style="background:#5B3A8C;" href="https://jimeng.jianying.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#5B3A8C">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Stable Diffusion / Flux.1</div>
+          <div class="badges">
+            <span class="badge badge-maker">Stability AI / Black Forest Labs</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">開源免費，可本地部署，Flux.1 Schnell/Dev 畫質媲美 Midjourney，適合大量批次生成。</p>
+        </div>
+        <span class="arrow" style="color:#5B3A8C;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">本地部署</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">批次生成</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">無版權限制</span>
+          <span class="use-tag" style="background:#5B3A8C22;border:1px solid #5B3A8C55;color:#C4A8F0;">LoRA微調</span>
+        </div>
+        <div class="tip">💡 可透過 ComfyUI 或 Automatic1111 本地安裝</div>
+        <a class="btn-link" style="background:#5B3A8C;" href="https://stability.ai" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 影片 -->
+  <div class="section" data-cat="🎬 AI 影片生成">
+    <div class="section-header">
+      <div class="line" style="background:#1A6B5044;"></div>
+      <span style="color:#1A6B50;">🎬 AI 影片生成</span>
+      <div class="line" style="background:#1A6B5044;"></div>
+    </div>
+
+    <div class="card" data-color="#1A6B50">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Kling AI 1.6 / 2.0</div>
+          <div class="badges">
+            <span class="badge badge-maker">快手</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">2026年爆紅的AI影片平台，支援文字/圖片生成影片，動態流暢，有免費配額，中文介面友善。</p>
+        </div>
+        <span class="arrow" style="color:#1A6B50;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">圖生影片</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">文生影片</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">角色動態</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">廣告短片</span>
+        </div>
+        <a class="btn-link" style="background:#1A6B50;" href="https://klingai.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#1A6B50">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Sora (OpenAI)</div>
+          <div class="badges"><span class="badge badge-maker">OpenAI</span></div>
+          <p class="card-desc">OpenAI 出品的高品質影片生成工具，長達 20 秒，場景連貫性佳，已開放 ChatGPT Plus 用戶使用。</p>
+        </div>
+        <span class="arrow" style="color:#1A6B50;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">高品質短片</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">場景概念片</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">電影感影像</span>
+        </div>
+        <div class="tip">💡 需 ChatGPT Plus 訂閱（$20/月）</div>
+        <a class="btn-link" style="background:#1A6B50;" href="https://sora.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#1A6B50">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Runway Gen-4</div>
+          <div class="badges">
+            <span class="badge badge-maker">Runway</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">好萊塢導演愛用，支援角色一致性（Act One）、鏡頭控制、影片延伸，專業影視製作首選。</p>
+        </div>
+        <span class="arrow" style="color:#1A6B50;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">電影製作</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">角色鎖定</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">鏡頭語言控制</span>
+          <span class="use-tag" style="background:#1A6B5022;border:1px solid #1A6B5055;color:#7ED4B0;">影片延伸</span>
+        </div>
+        <div class="tip">💡 免費有限制，專業方案 $15/月起</div>
+        <a class="btn-link" style="background:#1A6B50;" href="https://runwayml.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 語音 -->
+  <div class="section" data-cat="🎙️ AI 語音 / 配音">
+    <div class="section-header">
+      <div class="line" style="background:#8C3A1A44;"></div>
+      <span style="color:#8C3A1A;">🎙️ AI 語音 / 配音</span>
+      <div class="line" style="background:#8C3A1A44;"></div>
+    </div>
+
+    <div class="card" data-color="#8C3A1A">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">ElevenLabs</div>
+          <div class="badges">
+            <span class="badge badge-maker">ElevenLabs</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">全球頂尖語音合成，聲音克隆只需 1 分鐘音檔，支援多語言含中文，情感表達自然。</p>
+        </div>
+        <span class="arrow" style="color:#8C3A1A;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">聲音克隆</span>
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">有聲書</span>
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">廣告配音</span>
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">多語配音</span>
+        </div>
+        <div class="tip">💡 免費每月 10,000 字元，付費 $5/月起</div>
+        <a class="btn-link" style="background:#8C3A1A;" href="https://elevenlabs.io" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#8C3A1A">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Suno v4</div>
+          <div class="badges">
+            <span class="badge badge-maker">Suno</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">AI音樂生成天花板，輸入歌詞+風格描述即可生成完整歌曲，支援中文歌詞，可商業使用。</p>
+        </div>
+        <span class="arrow" style="color:#8C3A1A;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">品牌歌曲</span>
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">課程背景音樂</span>
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">活動主題曲</span>
+          <span class="use-tag" style="background:#8C3A1A22;border:1px solid #8C3A1A55;color:#E8A070;">創作練習</span>
+        </div>
+        <a class="btn-link" style="background:#8C3A1A;" href="https://suno.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 效率 -->
+  <div class="section" data-cat="⚡ AI 效率 / 自動化">
+    <div class="section-header">
+      <div class="line" style="background:#1A4A8C44;"></div>
+      <span style="color:#1A4A8C;">⚡ AI 效率 / 自動化</span>
+      <div class="line" style="background:#1A4A8C44;"></div>
+    </div>
+
+    <div class="card" data-color="#1A4A8C">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Notion AI</div>
+          <div class="badges"><span class="badge badge-maker">Notion</span></div>
+          <p class="card-desc">嵌入 Notion 工作空間，可自動摘要、撰寫文件、跨頁面搜尋，知識管理神器。</p>
+        </div>
+        <span class="arrow" style="color:#1A4A8C;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">知識庫整理</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">會議記錄</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">文件摘要</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">任務管理</span>
+        </div>
+        <div class="tip">💡 Notion AI 附加 $10/月</div>
+        <a class="btn-link" style="background:#1A4A8C;" href="https://notion.so" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#1A4A8C">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Perplexity AI</div>
+          <div class="badges">
+            <span class="badge badge-maker">Perplexity</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">AI搜尋引擎，每個答案都附有來源連結，取代 Google 搜尋，深度研究模式可整理完整報告。</p>
+        </div>
+        <span class="arrow" style="color:#1A4A8C;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">即時資訊搜尋</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">市場研究</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">新聞整理</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">引用查核</span>
+        </div>
+        <a class="btn-link" style="background:#1A4A8C;" href="https://www.perplexity.ai" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+
+    <div class="card" data-color="#1A4A8C">
+      <button class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+          <div class="card-name" style="color:#F5E9C8;">Make (Integromat)</div>
+          <div class="badges">
+            <span class="badge badge-maker">Make</span>
+            <span class="badge badge-free">免費可用</span>
+          </div>
+          <p class="card-desc">視覺化 AI 自動化流程平台，連結 1000+ 應用，可串聯 OpenAI、LINE、Google Sheets 等自動運作。</p>
+        </div>
+        <span class="arrow" style="color:#1A4A8C;">▼</span>
+      </button>
+      <div class="card-body">
+        <p class="use-label">✦ 主要用途</p>
+        <div class="use-tags">
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">跨平台自動化</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">LINE Bot串接</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">資料同步</span>
+          <span class="use-tag" style="background:#1A4A8C22;border:1px solid #1A4A8C55;color:#7EB0E8;">行銷自動化</span>
+        </div>
+        <div class="tip">💡 免費方案每月 1000 次操作</div>
+        <a class="btn-link" style="background:#1A4A8C;" href="https://make.com" target="_blank">🔗 前往官網 / 下載</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推薦組合 -->
+  <div class="rec-box">
+    <h3>📌 洪銘老師的推薦組合</h3>
+    <p>
+      🎯 <b>內容創作</b>：Claude 寫文案 → 即夢AI 生圖 → Kling 做影片<br>
+      🎯 <b>教學課程</b>：ChatGPT/Claude 設計教案 → Suno 製作課程音樂 → ElevenLabs 配音<br>
+      🎯 <b>行銷自動化</b>：Perplexity 研究市場 → Claude 寫文案 → Make 自動發布<br>
+      🎯 <b>小夢角色生成</b>：即夢AI + Kling（一致性角色）→ ElevenLabs 配音
+    </p>
+  </div>
+
+  <div class="footer">
+    歡樂幸福製造機-洪銘整理提供 · 2026
+  </div>
+</div>
+
+<script>
+  function toggleCard(btn) {
+    const card = btn.closest('.card');
+    const body = card.querySelector('.card-body');
+    const arrow = btn.querySelector('.arrow');
+    const color = card.dataset.color;
+    const isOpen = body.classList.toggle('open');
+    card.style.borderColor = isOpen ? color : '#3A2C1E';
+    arrow.textContent = isOpen ? '▲' : '▼';
+  }
+
+  // Filter by category
+  document.getElementById('filters').addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#filters button').forEach(b => {
+      const c = b.dataset.cat === 'all' ? '#B8860B' : b.style.color;
+      b.style.background = 'transparent';
+      b.style.color = c;
+    });
+    btn.style.background = btn.style.borderColor || '#B8860B';
+    btn.style.color = '#fff';
+    document.querySelectorAll('.section').forEach(s => {
+      s.classList.toggle('hidden', cat !== 'all' && s.dataset.cat !== cat);
+    });
+  });
+</script>
+</body>
+</html>
